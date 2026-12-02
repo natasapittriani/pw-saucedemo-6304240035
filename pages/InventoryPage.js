@@ -1,4 +1,8 @@
 // Page Object: halaman daftar produk
+
+// "Sauce Labs Backpack" -> "sauce-labs-backpack"
+const toSlug = (productName) => productName.replace(/\s+/g, '-').toLowerCase();
+
 export class InventoryPage {
   /** @param {import('@playwright/test').Page} page */
   constructor(page) {
@@ -13,8 +17,12 @@ export class InventoryPage {
 
   // "Sauce Labs Backpack" -> "add-to-cart-sauce-labs-backpack"
   async addToCart(productName) {
-    const slug = productName.replace(/\s+/g, '-').toLowerCase();
-    await this.page.getByTestId(`add-to-cart-${slug}`).click();
+    await this.page.getByTestId(`add-to-cart-${toSlug(productName)}`).click();
+  }
+
+  // "Sauce Labs Backpack" -> "remove-sauce-labs-backpack"
+  async removeFromCart(productName) {
+    await this.page.getByTestId(`remove-${toSlug(productName)}`).click();
   }
 
   async sortBy(value) {
